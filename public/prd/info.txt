@@ -1,0 +1,34 @@
+NOTULENSI AYU TA SAMPE LULUS
+1. Membuat dokumentasi hasil pengujian (testing) pada aplikasi atau website.
+Artinya, melakukan pencatatan terhadap hasil pengujian aplikasi atau website untuk mengetahui apakah setiap fitur sudah berjalan dengan baik sesuai dengan fungsinya. Dokumentasi ini berisi fitur yang diuji, langkah-langkah pengujian, hasil yang diharapkan, hasil yang sebenarnya, serta kendala atau kesalahan (bug) yang ditemukan selama proses pengujian.
+Contoh kegiatan:
+•	Menguji fitur login dan logout.
+•	Menguji fitur pendaftaran akun.
+•	Menguji tombol dan menu pada website.
+•	Memeriksa apakah fitur berjalan sesuai fungsinya.
+•	Mencatat kesalahan atau bug yang ditemukan.
+•	Membuat laporan hasil testing sebagai bahan evaluasi dan perbaikan aplikasi.
+•	Manual book untuk aplikasi terbaru 
+
+2. Membuat skala prioritas perbaikan (bug fixing) untuk programmer.
+Artinya, menentukan urutan prioritas dari setiap kesalahan atau kendala yang ditemukan selama proses testing aplikasi atau website. Setiap bug yang ditemukan akan dikelompokkan berdasarkan tingkat urgensi dan dampaknya terhadap aplikasi, sehingga programmer dapat mengetahui kesalahan mana yang harus diperbaiki terlebih dahulu.
+Selain itu, setiap perbaikan juga diberikan batas waktu (deadline) agar proses penyelesaian lebih terarah dan sesuai dengan target yang telah ditentukan.
+Contoh kegiatan:
+•	Mengelompokkan bug berdasarkan tingkat prioritas, seperti Critical, High, Medium, dan Low.
+•	Menentukan tingkat urgensi setiap bug berdasarkan dampaknya terhadap aplikasi.
+•	Menentukan bug mana yang harus diperbaiki terlebih dahulu.
+•	Menentukan programmer yang bertanggung jawab atas perbaikan.
+•	Memberikan tenggat waktu (deadline) untuk setiap perbaikan.
+•	Memantau perkembangan dan memastikan bug diperbaiki sesuai target waktu.
+
+3. Membuat Dashboard Monitoring dan Grafik Keberhasilan Perbaikan Bug
+Membuat dashboard monitoring dalam bentuk grafik dan statistik untuk memantau perkembangan serta tingkat keberhasilan perbaikan bug yang dilakukan oleh programmer. Dashboard ini bertujuan untuk memberikan gambaran mengenai jumlah bug yang ditemukan, bug yang sedang dalam proses perbaikan, bug yang berhasil diselesaikan, serta bug yang belum ditangani.
+Contoh kegiatan:
+•	Menampilkan total bug yang ditemukan selama proses testing.
+•	Menampilkan jumlah bug yang berhasil diperbaiki, sedang dikerjakan, dan belum diperbaiki.
+•	Membuat grafik persentase keberhasilan perbaikan bug.
+•	Memantau performa programmer berdasarkan penyelesaian bug.
+•	Menampilkan grafik ketepatan waktu penyelesaian bug berdasarkan deadline.
+•	Membuat grafik perkembangan jumlah bug setiap minggu atau bulan.
+•	Membandingkan jumlah bug yang ditemukan dengan jumlah bug yang berhasil diselesaikan.
+
