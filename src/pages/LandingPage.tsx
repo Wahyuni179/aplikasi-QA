@@ -25,7 +25,7 @@ export function LandingPage({ onNavigateLogin }: LandingPageProps) {
     <div className="min-h-screen bg-[#F7F8F6] text-[#17433F] font-sans">
       {/* Top Navbar */}
       <header className="w-full">
-        <div className="mx-auto max-w-6xl px-6 py-5 flex items-center justify-between gap-6">
+        <div className="w-full px-6 sm:px-10 lg:px-12 py-5 flex items-center justify-between gap-6">
           {/* Brand Lockup */}
           <a href="#" className="flex items-center gap-3">
             <img
@@ -67,7 +67,7 @@ export function LandingPage({ onNavigateLogin }: LandingPageProps) {
       </header>
 
       {/* Section 1: Hero Card + About Us & Stats */}
-      <main className="mx-auto max-w-6xl px-6 pb-20">
+      <main className="w-full px-6 sm:px-10 lg:px-12 pb-20">
         {/* Rounded Hero Banner */}
         <section className="relative overflow-hidden rounded-[28px] bg-[#17433F] min-h-[420px] sm:min-h-[470px] flex items-center shadow-[0_20px_50px_rgba(23,67,63,0.16)]">
           {/* Atmospheric Gradient & Geometric Architectural Accent */}
