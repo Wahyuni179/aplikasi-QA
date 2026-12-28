@@ -1,95 +1,141 @@
-import { useEffect, useState } from 'react'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Layers, Menu, X } from 'lucide-react'
 import veroLogo from '@/assets/logo/verologo-cropped.png'
-import { Button } from '@/components/ui/button'
 
 interface LandingPageProps {
   onNavigateLogin: () => void
 }
 
 const navItems = [
-  { label: 'Tentang', href: '#tentang' },
-  { label: 'Fitur', href: '#fitur' },
-  { label: 'Alur Kerja', href: '#alur-kerja' },
-  { label: 'Testimoni', href: '#testimoni' },
-  { label: 'Kontak', href: '#kontak' },
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'fitur', label: 'Fitur', href: '#fitur' },
+  { id: 'alur-kerja', label: 'Alur Kerja', href: '#alur-kerja' },
+  { id: 'dokumentasi', label: 'Dokumentasi', href: '#dokumentasi' },
+  { id: 'kontak', label: 'Kontak', href: '#kontak' },
 ]
 
 export function LandingPage({ onNavigateLogin }: LandingPageProps) {
-  const [isScrolled, setIsScrolled] = useState(false)
+  const [activeNav, setActiveNav] = useState('home')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 24)
-    }
-    handleScroll()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
+  const [pillStyle, setPillStyle] = useState({ left: 0, width: 0, ready: false })
+  const [animatePill, setAnimatePill] = useState(false)
+
+  const updatePillPosition = useCallback((id: string) => {
+    const activeEl = itemRefs.current[id]
+    if (!activeEl) return
+    setPillStyle({
+      left: activeEl.offsetLeft,
+      width: activeEl.offsetWidth,
+      ready: true,
+    })
   }, [])
 
+  useLayoutEffect(() => {
+    updatePillPosition(activeNav)
+  }, [activeNav, updatePillPosition])
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setAnimatePill(true))
+    const handleResize = () => updatePillPosition(activeNav)
+    window.addEventListener('resize', handleResize)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [activeNav, updatePillPosition])
+
   return (
-    <div className="min-h-screen w-full bg-[#17433F] text-white font-sans">
-      {/* Transparent-to-Colored Fixed Header */}
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled
-            ? 'bg-[#17433F]/95 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.2)] border-b border-[#EFEABB]/15 py-3'
-            : 'bg-transparent py-5'
-        }`}
-      >
-        <div className="w-full px-6 sm:px-10 lg:px-14 flex items-center justify-between gap-6">
-          {/* Brand Lockup */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="flex items-center justify-center rounded-xl bg-white/95 px-2 py-1 shadow-sm transition-transform group-hover:scale-105">
-              <img
-                src={veroLogo}
-                alt="Vero Logo"
-                className="h-8 w-auto object-contain"
-              />
-            </div>
-            <div className="leading-tight">
-              <span className="block text-base font-bold tracking-tight text-white">
-                Vero
-              </span>
-              <span className="block text-[11px] font-medium text-[#EFEABB]/85">
-                Quality Assurance Monitoring
-              </span>
-            </div>
+    <div className="min-h-screen w-full bg-[#FAF7EF] text-neutral-950 font-sans">
+      {/* Header */}
+      <header className="sticky top-0 z-50 w-full bg-[#FAF7EF]/95 backdrop-blur-sm">
+        <div className="relative flex h-20 w-full items-center justify-between gap-6 px-6 sm:px-10 lg:px-14">
+          {/* Left: Brand */}
+          <a
+            href="#home"
+            onClick={() => setActiveNav('home')}
+            className="flex shrink-0 items-center gap-2.5"
+          >
+            <img
+              src={veroLogo}
+              alt="Vero"
+              className="h-10 w-auto object-contain"
+            />
           </a>
 
-          {/* Desktop Navigation */}
+          {/* Center: Pill Navigation with Smooth Sliding Indicator */}
           <nav
-            className="hidden md:flex items-center gap-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 px-2 py-1.5"
             aria-label="Navigasi utama"
+            className="relative hidden md:flex md:absolute md:left-1/2 md:-translate-x-1/2 items-center gap-1 rounded-full border border-[#E4DFCF] bg-[#F1EDE1] p-1.5"
           >
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="rounded-full px-4 py-1.5 text-sm font-medium text-white/85 hover:text-[#17433F] hover:bg-[#EFEABB] transition-all"
-              >
-                {item.label}
-              </a>
-            ))}
+            {/* Sliding Active Pill + Top Accent */}
+            <div
+              aria-hidden="true"
+              style={{
+                transform: `translateX(${pillStyle.left}px)`,
+                width: `${pillStyle.width}px`,
+                opacity: pillStyle.ready ? 1 : 0,
+              }}
+              className={`pointer-events-none absolute top-1.5 bottom-1.5 left-0 rounded-full bg-white shadow-[0_1px_4px_rgba(23,67,63,0.1)] ${
+                animatePill
+                  ? 'transition-[transform,width] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]'
+                  : ''
+              }`}
+            >
+              <span className="absolute -top-1.5 left-1/2 h-[3px] w-7 -translate-x-1/2 rounded-full bg-[#2E7D5B]" />
+            </div>
+
+            {navItems.map((item) => {
+              const isActive = activeNav === item.id
+              return (
+                <a
+                  key={item.id}
+                  ref={(el) => {
+                    itemRefs.current[item.id] = el
+                  }}
+                  href={item.href}
+                  onClick={() => setActiveNav(item.id)}
+                  className={`relative z-10 rounded-full px-5 py-2 text-sm font-medium transition-colors duration-300 ${
+                    isActive
+                      ? 'text-[#17433F]'
+                      : 'text-[#5C6E67] hover:text-[#17433F]'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              )
+            })}
           </nav>
 
-          {/* Right Actions */}
-          <div className="hidden md:flex items-center gap-3">
-            <Button
+          {/* Right: Action Buttons */}
+          <div className="hidden md:flex shrink-0 items-center gap-3">
+            {/* Gradient-border Pill Button */}
+            <button
+              type="button"
               onClick={onNavigateLogin}
-              className="rounded-full bg-[#4B1426] hover:bg-[#3A0F1D] text-[#EFEABB] border border-[#EFEABB]/20 px-6 h-10 text-sm font-semibold shadow-sm cursor-pointer gap-2"
+              className="group relative inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#17433F] via-[#3E8E68] to-[#7DC49A] p-[1.5px] transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
             >
-              Masuk
-              <ArrowRight className="h-4 w-4" />
-            </Button>
+              <span className="flex h-full w-full items-center justify-center rounded-full bg-[#FAF7EF] px-6 text-sm font-medium text-[#17433F] transition-colors group-hover:bg-white">
+                Mulai Sekarang
+              </span>
+            </button>
+
+            {/* Primary Solid Green Pill Button */}
+            <button
+              type="button"
+              onClick={onNavigateLogin}
+              className="inline-flex h-11 cursor-pointer items-center justify-center rounded-full bg-[#17433F] px-7 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:bg-[#113330] active:scale-[0.98]"
+            >
+              Login
+            </button>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center rounded-xl p-2 text-white hover:bg-white/10 transition cursor-pointer"
+            className="inline-flex items-center justify-center rounded-full p-2 text-[#17433F] hover:bg-[#F1EDE1] md:hidden cursor-pointer"
             aria-label="Toggle menu"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -98,133 +144,99 @@ export function LandingPage({ onNavigateLogin }: LandingPageProps) {
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="md:hidden mt-3 mx-6 rounded-2xl bg-[#17433F]/95 backdrop-blur-md border border-[#EFEABB]/15 p-4 shadow-xl space-y-2">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 hover:bg-white/10 transition"
-              >
-                {item.label}
-              </a>
-            ))}
-            <div className="pt-2 border-t border-white/10">
-              <Button
+          <div className="mx-6 mb-4 rounded-2xl border border-[#E4DFCF] bg-[#FAF7EF] p-4 shadow-lg md:hidden">
+            <nav className="flex flex-col gap-1" aria-label="Navigasi mobile">
+              {navItems.map((item) => {
+                const isActive = activeNav === item.id
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => {
+                      setActiveNav(item.id)
+                      setMobileMenuOpen(false)
+                    }}
+                    className={`rounded-xl px-4 py-2.5 text-sm transition-colors ${
+                      isActive
+                        ? 'bg-white font-semibold text-[#17433F] shadow-xs'
+                        : 'font-medium text-[#5C6E67] hover:bg-[#F1EDE1] hover:text-[#17433F]'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                )
+              })}
+            </nav>
+
+            <div className="mt-4 flex flex-col gap-2.5 border-t border-[#E4DFCF] pt-4">
+              <button
+                type="button"
                 onClick={onNavigateLogin}
-                className="w-full rounded-xl bg-[#4B1426] hover:bg-[#3A0F1D] text-[#EFEABB] font-semibold cursor-pointer"
+                className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-[#17433F] via-[#3E8E68] to-[#7DC49A] p-[1.5px]"
               >
-                Masuk
-              </Button>
+                <span className="flex h-full w-full items-center justify-center rounded-full bg-[#FAF7EF] px-6 text-sm font-medium text-[#17433F]">
+                  Mulai Sekarang
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={onNavigateLogin}
+                className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-[#17433F] px-7 text-sm font-medium text-white hover:bg-[#113330]"
+              >
+                Login
+              </button>
             </div>
           </div>
         )}
       </header>
 
-      {/* Section 1: Full-Viewport Hero */}
-      <section className="relative min-h-screen w-full overflow-hidden flex items-center pt-24 pb-16">
-        {/* Atmospheric Gradient Background */}
-        <div
-          className="absolute inset-0 bg-gradient-to-br from-[#558467] via-[#17433F] to-[#0E2926]"
-          aria-hidden="true"
-        />
+      {/* Main Content */}
+      <main id="home" className="w-full bg-[#FAF7EF]">
+        {/* Hero Text Section */}
+        <section className="mx-auto flex max-w-4xl flex-col items-center px-6 pt-16 pb-20 text-center sm:pt-20 sm:pb-24">
+          {/* Eyebrow */}
+          <p className="text-sm font-medium tracking-wide text-[#2E8B67]">
+            Platform Quality Assurance Terpadu
+          </p>
 
-        {/* Architectural Geometric Accent */}
-        <svg
-          className="pointer-events-none absolute right-0 bottom-0 h-full w-full md:w-3/4 opacity-90"
-          viewBox="0 0 700 470"
-          fill="none"
-          preserveAspectRatio="xMaxYMax slice"
-          aria-hidden="true"
-        >
-          <polygon points="340,470 520,115 700,260 700,470" fill="#0F2C29" />
-          <polygon points="390,470 520,145 520,470" fill="#17433F" />
-          <polygon points="520,145 685,275 685,470 520,470" fill="#123532" />
-          <line
-            x1="520"
-            y1="145"
-            x2="355"
-            y2="470"
-            stroke="#EFEABB"
-            strokeOpacity="0.28"
-            strokeWidth="2"
-          />
-          <line
-            x1="520"
-            y1="205"
-            x2="392"
-            y2="470"
-            stroke="#EFEABB"
-            strokeOpacity="0.16"
-            strokeWidth="1.5"
-          />
-          <line
-            x1="520"
-            y1="265"
-            x2="430"
-            y2="470"
-            stroke="#EFEABB"
-            strokeOpacity="0.16"
-            strokeWidth="1.5"
-          />
-          <line
-            x1="520"
-            y1="145"
-            x2="685"
-            y2="275"
-            stroke="#EFEABB"
-            strokeOpacity="0.28"
-            strokeWidth="2"
-          />
-          <line
-            x1="520"
-            y1="205"
-            x2="685"
-            y2="335"
-            stroke="#EFEABB"
-            strokeOpacity="0.16"
-            strokeWidth="1.5"
-          />
-          <line
-            x1="520"
-            y1="265"
-            x2="685"
-            y2="395"
-            stroke="#EFEABB"
-            strokeOpacity="0.16"
-            strokeWidth="1.5"
-          />
-          <polygon
-            points="520,115 532,124 360,470 340,470"
-            fill="#4B1426"
-            fillOpacity="0.88"
-          />
-        </svg>
+          {/* Headline */}
+          <h1 className="mt-4 text-4xl leading-[1.16] tracking-[-0.02em] text-[#111817] sm:text-5xl lg:text-[56px]">
+            <span className="font-light">Jaga Standar </span>
+            <span className="font-semibold text-[#246B50]">
+              Kualitas
+            </span>
+            <br />
+            <span className="font-semibold">Setiap Rilis Produk Anda</span>
+          </h1>
 
-        {/* Hero Copy */}
-        <div className="relative z-10 w-full px-6 sm:px-10 lg:px-14">
-          <div className="max-w-2xl">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
-              Quality Assurance
-              <br />
-              for Modern Teams
-            </h1>
-            <p className="mt-5 text-sm sm:text-base text-[#EFEABB]/90 leading-relaxed max-w-lg">
-              Monitoring pengujian, pelacakan temuan, dan kontrol standar
-              kualitas produk secara menyeluruh dalam satu platform terpadu.
-            </p>
-            <div className="mt-8">
-              <Button
-                onClick={onNavigateLogin}
-                className="rounded-full bg-[#EFEABB] hover:bg-white text-[#17433F] font-semibold px-7 h-11 text-sm shadow-sm cursor-pointer gap-2"
-              >
-                Mulai Sekarang
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </div>
+          {/* Subtitle */}
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#647470] sm:text-[15px]">
+            Kelola pelacakan bug, dokumentasi pengujian, dan manual book dalam
+            satu dashboard terpusat—lebih rapi, transparan, dan cepat
+            ditindaklanjuti.
+          </p>
+
+          {/* CTA Buttons */}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-6">
+            <button
+              type="button"
+              onClick={onNavigateLogin}
+              className="inline-flex h-12 cursor-pointer items-center justify-center rounded-full bg-[#17433F] px-9 text-sm font-medium text-white shadow-[0_8px_20px_rgba(23,67,63,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#113330] active:translate-y-0"
+            >
+              Mulai Sekarang
+            </button>
+
+            <a
+              href="#fitur"
+              onClick={() => setActiveNav('fitur')}
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#17433F] transition-colors hover:text-[#2E8B67]"
+            >
+              <Layers className="h-4 w-4 stroke-[1.8]" />
+              Lihat Fitur
+            </a>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
     </div>
   )
 }
