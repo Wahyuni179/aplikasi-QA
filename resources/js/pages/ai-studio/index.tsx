@@ -680,12 +680,11 @@ export function AiStudioPage({ mode }: AiStudioPageProps) {
                           </h3>
                         </div>
                         <div className="flex items-center gap-1.5">
-                          <Badge variant="outline" className="text-[11px] bg-white">
+                          <Badge className="text-[11px] border border-slate-200 bg-white text-slate-700">
                             {tc.type}
                           </Badge>
                           <Badge
-                            variant="outline"
-                            className={`text-[11px] ${priorityBadgeClass(tc.priority)}`}
+                            className={`text-[11px] border ${priorityBadgeClass(tc.priority)}`}
                           >
                             {tc.priority}
                           </Badge>
@@ -892,12 +891,11 @@ export function AiStudioPage({ mode }: AiStudioPageProps) {
                         Rekomendasi Prioritas:
                       </span>
                       <Badge
-                        variant="outline"
-                        className={`font-semibold ${priorityBadgeClass(bugResult.recommended_priority)}`}
+                        className={`font-semibold border ${priorityBadgeClass(bugResult.recommended_priority)}`}
                       >
                         {bugResult.recommended_priority}
                       </Badge>
-                      <Badge variant="outline" className="bg-white text-[#17433F]">
+                      <Badge className="border border-slate-200 bg-white text-[#17433F]">
                         Kategori: {bugResult.category_suggestion}
                       </Badge>
                     </div>
@@ -1137,12 +1135,11 @@ export function AiStudioPage({ mode }: AiStudioPageProps) {
                       ].map(([label, ok]) => (
                         <Badge
                           key={String(label)}
-                          variant="outline"
-                          className={
+                          className={`border ${
                             ok
                               ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                               : 'border-amber-200 bg-amber-50 text-amber-800'
-                          }
+                          }`}
                         >
                           {String(label)}: {ok ? 'Ada' : 'Tidak Ada'}
                         </Badge>
@@ -1178,12 +1175,11 @@ export function AiStudioPage({ mode }: AiStudioPageProps) {
                             {f.title}
                           </span>
                           <div className="flex items-center gap-1.5">
-                            <Badge variant="outline" className="text-[11px] bg-white">
+                            <Badge className="text-[11px] border border-slate-200 bg-white text-slate-700">
                               {f.category}
                             </Badge>
                             <Badge
-                              variant="outline"
-                              className={`text-[11px] ${priorityBadgeClass(f.severity)}`}
+                              className={`text-[11px] border ${priorityBadgeClass(f.severity)}`}
                             >
                               {f.severity}
                             </Badge>
