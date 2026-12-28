@@ -6,6 +6,7 @@ import {
   Bug,
   ChevronRight,
   ClipboardCheck,
+  Cpu,
   LayoutDashboard,
   LogOut,
   Users,
@@ -36,17 +37,30 @@ const bugSubItems = [
   { title: 'Kategori Aplikasi', path: '/bugs/categories' },
 ]
 
+const aiSubItems = [
+  { title: 'Test Case Generator', path: '/ai-studio/test-cases' },
+  { title: 'Bug Analyzer & Triage', path: '/ai-studio/bug-analyzer' },
+  { title: 'Website URL Tester', path: '/ai-studio/website-tester' },
+  { title: 'Vero AI Assistant', path: '/ai-studio/assistant' },
+]
+
 export function AppSidebar() {
   const navigate = useNavigate()
   const location = useLocation()
   const { user, logout } = useAuth()
   const isBugRoute = location.pathname.startsWith('/bugs')
+  const isAiRoute = location.pathname.startsWith('/ai-studio')
   const [bugMenuOpen, setBugMenuOpen] = useState<boolean>(isBugRoute)
+  const [aiMenuOpen, setAiMenuOpen] = useState<boolean>(isAiRoute)
   const [logoutOpen, setLogoutOpen] = useState(false)
 
   useEffect(() => {
     setBugMenuOpen(isBugRoute)
   }, [isBugRoute])
+
+  useEffect(() => {
+    setAiMenuOpen(isAiRoute)
+  }, [isAiRoute])
 
   return (
     <Sidebar collapsible="icon">
@@ -195,6 +209,61 @@ export function AppSidebar() {
                     Manual Book
                   </span>
                 </SidebarMenuButton>
+              </SidebarMenuItem>
+
+              {/* Dropdown: AI QA Studio */}
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  isActive={isAiRoute}
+                  tooltip="AI QA Studio"
+                  onClick={() => setAiMenuOpen((prev) => !prev)}
+                  className={`h-11 px-3 text-[15px] font-medium gap-3 overflow-hidden whitespace-nowrap [&>svg]:size-5 [&>svg]:shrink-0 cursor-pointer group-data-[collapsible=icon]:!size-11 group-data-[collapsible=icon]:!p-0 group-data-[collapsible=icon]:justify-center ${
+                    isAiRoute
+                      ? '!bg-[#4B1426] !text-[#EFEABB] font-semibold [&>svg]:!text-[#EFEABB] hover:!bg-[#4B1426]'
+                      : 'text-[#17433F] [&>svg]:text-[#558467] hover:bg-[#4B1426]/10'
+                  }`}
+                >
+                  <Cpu />
+                  <span className="flex-1 text-left group-data-[collapsible=icon]:hidden">
+                    AI QA Studio
+                  </span>
+                  <ChevronRight
+                    className={`ml-auto !size-4 transition-transform duration-200 group-data-[collapsible=icon]:hidden ${
+                      isAiRoute ? '!text-[#EFEABB]' : 'text-slate-400'
+                    } ${aiMenuOpen ? 'rotate-90' : 'rotate-0'}`}
+                  />
+                </SidebarMenuButton>
+
+                <div
+                  className={`grid transition-all duration-300 ease-in-out group-data-[collapsible=icon]:hidden ${
+                    aiMenuOpen
+                      ? 'grid-rows-[1fr] opacity-100'
+                      : 'grid-rows-[0fr] opacity-0'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <SidebarMenuSub className="mt-1 space-y-1">
+                      {aiSubItems.map((sub) => {
+                        const isSubActive = location.pathname === sub.path
+                        return (
+                          <SidebarMenuSubItem key={sub.path}>
+                            <SidebarMenuSubButton
+                              isActive={isSubActive}
+                              onClick={() => navigate(sub.path)}
+                              className={`h-9 text-sm cursor-pointer ${
+                                isSubActive
+                                  ? '!bg-[#4B1426]/15 !text-[#4B1426] font-semibold hover:!bg-[#4B1426]/20'
+                                  : 'text-slate-600 hover:bg-[#4B1426]/10 hover:text-[#4B1426]'
+                              }`}
+                            >
+                              <span>{sub.title}</span>
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        )
+                      })}
+                    </SidebarMenuSub>
+                  </div>
+                </div>
               </SidebarMenuItem>
 
               {/* Manajemen User */}

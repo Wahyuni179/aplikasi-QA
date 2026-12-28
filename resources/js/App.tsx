@@ -4,6 +4,7 @@ import { Toaster } from './components/ui/sonner'
 import { AuthProvider } from './context/AuthContext'
 import { QaDataProvider } from './context/QaDataContext'
 import { AppsPage } from './pages/bugs/apps'
+import { AiStudioPage } from './pages/ai-studio'
 import { BugsListPage } from './pages/bugs/list'
 import { CategoriesPage } from './pages/bugs/categories'
 import { DashboardPage } from './pages/DashboardPage'
@@ -86,6 +87,46 @@ function App() {
               element={
                 <ProtectedRoute>
                   <ManualBookPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/ai-studio"
+              element={
+                <ProtectedRoute>
+                  <Navigate to="/ai-studio/test-cases" replace />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/ai-studio/test-cases"
+              element={
+                <ProtectedRoute>
+                  <AiStudioPage mode="test-cases" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/ai-studio/bug-analyzer"
+              element={
+                <ProtectedRoute>
+                  <AiStudioPage mode="bug-analyzer" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/ai-studio/website-tester"
+              element={
+                <ProtectedRoute>
+                  <AiStudioPage mode="website-tester" />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/ai-studio/assistant"
+              element={
+                <ProtectedRoute>
+                  <AiStudioPage mode="chat" />
                 </ProtectedRoute>
               }
             />

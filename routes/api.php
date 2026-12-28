@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AiQaController;
 use App\Http\Controllers\Api\ApplicationController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BugController;
@@ -32,4 +33,12 @@ Route::middleware('auth.api')->group(function () {
     Route::apiResource('bugs', BugController::class);
     Route::apiResource('test-docs', TestDocController::class);
     Route::apiResource('manual-books', ManualBookController::class);
+
+    Route::prefix('ai')->group(function () {
+        Route::get('/status', [AiQaController::class, 'status']);
+        Route::post('/test-cases', [AiQaController::class, 'generateTestCases']);
+        Route::post('/analyze-bug', [AiQaController::class, 'analyzeBug']);
+        Route::post('/chat', [AiQaController::class, 'chat']);
+        Route::post('/audit-website', [AiQaController::class, 'auditWebsite']);
+    });
 });
